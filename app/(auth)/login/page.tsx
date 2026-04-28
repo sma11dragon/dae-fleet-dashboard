@@ -33,7 +33,7 @@ export default function LoginPage() {
     setLoading(false);
 
     if (result?.error) {
-      setError(`Auth error: ${result.error}`);
+      setError(t("invalidCredentials"));
       return;
     }
 
@@ -42,7 +42,7 @@ export default function LoginPage() {
     const role = session?.user?.role;
 
     if (!role) {
-      setError(`No role in session: ${JSON.stringify(session)}`);
+      setError(t("invalidCredentials"));
       return;
     }
 
