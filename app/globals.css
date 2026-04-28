@@ -1,0 +1,205 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-noto-sc: "Noto Sans SC", sans-serif;
+  --font-sans: var(--font-inter);
+  --font-mono: var(--font-jetbrains-mono);
+  --font-heading: var(--font-inter);
+  --font-display: var(--font-inter);
+  --font-body: var(--font-inter);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+
+  /* ── DAE Core Brand Palette ── */
+  --dae-nav:      #0F2355;
+  --dae-blue-900: #1F3C88;
+  --dae-blue-700: #2E5AAC;
+  --dae-blue-400: #4C84FF;
+  --dae-blue-200: #93BBFF;
+  --dae-yellow:   #FFB703;
+  --dae-orange:   #FB8500;
+  --dae-gray-900: #333333;
+  --dae-gray-100: #F5F6F8;
+  --dae-border:   #E0E0E0;
+
+  /* ── Dark-mode surfaces (navy derived from #1F3C88) ── */
+  --dae-bg:        #0D1829;
+  --dae-surface:   #142038;
+  --dae-surface-2: #1A2B4A;
+  --dae-border-dark: rgba(76, 132, 255, 0.14);
+
+  /* ── Blue-tinted layered shadows ── */
+  --shadow-card:       0 1px 3px rgba(31, 60, 136, 0.10), 0 4px 16px rgba(31, 60, 136, 0.08);
+  --shadow-card-hover: 0 4px 12px rgba(31, 60, 136, 0.18), 0 8px 32px rgba(31, 60, 136, 0.12);
+  --shadow-elevated:   0 8px 24px rgba(31, 60, 136, 0.22), 0 2px 6px rgba(31, 60, 136, 0.14);
+
+  /* ── Fleet utility aliases ── */
+  --fleet-bg:            var(--dae-bg);
+  --fleet-surface:       var(--dae-surface);
+  --fleet-surface-2:     var(--dae-surface-2);
+  --fleet-primary:       var(--dae-blue-900);
+  --fleet-primary-hover: var(--dae-blue-700);
+  --fleet-accent:        var(--dae-blue-400);
+  --fleet-border:        var(--dae-border-dark);
+  /* Semantic signals — not brand colours, intentionally unchanged */
+  --fleet-success: #10B981;
+  --fleet-warning: #F59E0B;
+  --fleet-danger:  #EF4444;
+  --fleet-muted:   #6B7280;
+}
+
+/* ── Light mode ── */
+:root {
+  --background: #F5F6F8;
+  --foreground: #0F172A;
+  --card: #FFFFFF;
+  --card-foreground: #0F172A;
+  --popover: #FFFFFF;
+  --popover-foreground: #0F172A;
+  --primary: #1F3C88;
+  --primary-foreground: #FFFFFF;
+  --secondary: #EEF2FF;
+  --secondary-foreground: #1F3C88;
+  --muted: #F5F6F8;
+  --muted-foreground: #64748B;
+  --accent: #EEF2FF;
+  --accent-foreground: #1F3C88;
+  --destructive: #EF4444;
+  --border: #E0E0E0;
+  --input: #E0E0E0;
+  --ring: #2E5AAC;
+  --chart-1: #1F3C88;
+  --chart-2: #10B981;
+  --chart-3: #F59E0B;
+  --chart-4: #4C84FF;
+  --chart-5: #EF4444;
+  --radius: 0.5rem;
+  --sidebar: #F5F6F8;
+  --sidebar-foreground: #0F172A;
+  --sidebar-primary: #1F3C88;
+  --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-accent: #EEF2FF;
+  --sidebar-accent-foreground: #1F3C88;
+  --sidebar-border: #E0E0E0;
+  --sidebar-ring: #2E5AAC;
+}
+
+/* ── Dark mode ── */
+.dark {
+  --background: #0D1829;
+  --foreground: #E8EDF5;
+  --card: #142038;
+  --card-foreground: #E8EDF5;
+  --popover: #1A2B4A;
+  --popover-foreground: #E8EDF5;
+  --primary: #4C84FF;
+  --primary-foreground: #FFFFFF;
+  --secondary: #1A2B4A;
+  --secondary-foreground: #E8EDF5;
+  --muted: #1A2B4A;
+  --muted-foreground: #93BBFF;
+  --accent: rgba(76, 132, 255, 0.10);
+  --accent-foreground: #93BBFF;
+  --destructive: #EF4444;
+  --border: rgba(76, 132, 255, 0.14);
+  --input: rgba(76, 132, 255, 0.12);
+  --ring: #4C84FF;
+  --chart-1: #4C84FF;
+  --chart-2: #10B981;
+  --chart-3: #F59E0B;
+  --chart-4: #93BBFF;
+  --chart-5: #EF4444;
+  --sidebar: #0A1020;
+  --sidebar-foreground: #E8EDF5;
+  --sidebar-primary: #1F3C88;
+  --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-accent: rgba(76, 132, 255, 0.10);
+  --sidebar-accent-foreground: #93BBFF;
+  --sidebar-border: rgba(76, 132, 255, 0.10);
+  --sidebar-ring: #4C84FF;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+  }
+}
+
+@layer utilities {
+  /* Section group header (like "Finances" in Aircraft Insurance) */
+  .section-header {
+    @apply flex items-center justify-between pb-3 mb-4;
+    border-bottom: 1px solid var(--border);
+  }
+  .section-header-title {
+    @apply text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground;
+  }
+
+  .fleet-card {
+    @apply rounded-xl border border-border bg-card p-5;
+    box-shadow: var(--shadow-card);
+  }
+  .fleet-card:hover {
+    box-shadow: var(--shadow-card-hover);
+  }
+  .fleet-surface {
+    background: var(--dae-surface-2);
+  }
+  .text-fleet-primary {
+    color: var(--fleet-primary);
+  }
+  .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.03em;
+  }
+  .font-body {
+    font-family: var(--font-body);
+    line-height: 1.7;
+  }
+}
