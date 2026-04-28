@@ -33,13 +33,18 @@ export default function LoginPage() {
     setLoading(false);
 
     if (result?.error) {
-      setError(t("invalidCredentials"));
+      setError(`Auth error: ${result.error}`);
       return;
     }
 
     const sessionRes = await fetch("/api/auth/session");
     const session = await sessionRes.json();
     const role = session?.user?.role;
+
+    if (!role) {
+      setError(`No role in session: ${JSON.stringify(session)}`);
+      return;
+    }
 
     const ROLE_HOME: Record<string, string> = {
       SUPER_ADMIN: "/super/dashboard",
@@ -49,7 +54,7 @@ export default function LoginPage() {
       DRIVER: "/driver/dashboard",
     };
 
-    const destination = callbackUrl || (role ? ROLE_HOME[role] : "/") || "/";
+    const destination = callbackUrl || ROLE_HOME[role] || "/";
     router.push(destination);
   }
 
