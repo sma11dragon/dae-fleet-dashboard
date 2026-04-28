@@ -28,12 +28,21 @@ const FLEET_MANAGER_BLOCKED = [
   "/fleet/integrations",
 ];
 
+async function getSessionToken(req: NextRequest) {
+  const secret = process.env.AUTH_SECRET ?? process.env.NEXTAUTH_SECRET;
+  const secureCookie = req.url.startsWith("https");
+  const cookieName = secureCookie
+    ? "__Secure-authjs.session-token"
+    : "authjs.session-token";
+  return getToken({ req, secret, cookieName });
+}
+
 export default async function proxy(req: NextRequest) {
   const { pathname } = req.nextUrl;
 
   // Authenticated users on login/register → redirect to their home
   if (pathname === "/login" || pathname === "/register") {
-    const token = await getToken({ req, secret: process.env.NEXTAUTH_SECRET });
+    const token = await getSessionToken(req);
     if (token?.role) {
       const home = ROLE_HOME[token.role as string] ?? "/login";
       return NextResponse.redirect(new URL(home, req.url));
@@ -42,7 +51,7 @@ export default async function proxy(req: NextRequest) {
   }
 
   // All dashboard routes require authentication
-  const token = await getToken({ req, secret: process.env.NEXTAUTH_SECRET });
+  const token = await getSessionToken(req);
 
   if (!token) {
     const loginUrl = new URL("/login", req.url);
