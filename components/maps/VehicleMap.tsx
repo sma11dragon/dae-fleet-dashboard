@@ -38,12 +38,14 @@ type L = any;
 
 // Maps company_id suffix to logo path in /logos/
 function stationLogoPath(companyId: string): string {
+  if (companyId.endsWith("000000000001")) return "/logos/caltex_logo.png";  // DAE Energy (MY)
+  if (companyId.endsWith("000000000002")) return "/logos/caltex_logo.png";  // PetroMas (MY)
   if (companyId.endsWith("000000000003")) return "/logos/petros_logo.png";  // Petros (MY)
   if (companyId.endsWith("000000000004")) return "/logos/xcel_logo.jpg";    // Xcel (MY)
   if (companyId.endsWith("000000000005")) return "/logos/ptt_logo.png";     // PTT (TH)
   if (companyId.endsWith("000000000006")) return "/logos/bangchak_logo.svg"; // Bangchak (TH)
-  if (companyId.endsWith("000000000007")) return "/logos/caltex_logo.png";  // Caltex (TH)
-  return "/logos/ptt_logo.png";
+  if (companyId.endsWith("000000000007")) return "/logos/caltex_logo.png";  // Caltex TH
+  return "/logos/caltex_logo.png";
 }
 
 function statusColor(status: string): string {
