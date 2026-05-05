@@ -100,8 +100,8 @@ interface BenchmarkData {
 
 // ─── Helpers ────────────────────────────────────────────────────────────────
 
-function fmtMyr(n: number) {
-  return `MYR ${n.toLocaleString("en-MY", { minimumFractionDigits: 0, maximumFractionDigits: 0 })}`;
+function fmtMyr(n: number, currency = "MYR") {
+  return `${currency} ${n.toLocaleString("en-MY", { minimumFractionDigits: 0, maximumFractionDigits: 0 })}`;
 }
 
 function fmtDate(iso: string | null) {
@@ -394,7 +394,7 @@ export default function FleetDashboardPage() {
           {loading ? <div className="h-14 animate-pulse bg-muted/30 rounded" /> : (
             <div>
               <p className="text-[1.6rem] font-bold tabular-nums leading-none text-foreground mb-1">
-                {fmtMyr(metrics?.spendToday ?? 0)}
+                {fmtMyr(metrics?.spendToday ?? 0, tCommon("currencyCode"))}
               </p>
               <p className="text-xs text-muted-foreground">{t("todaysFuelSpend")}</p>
             </div>
@@ -513,7 +513,7 @@ export default function FleetDashboardPage() {
               <>
                 <p className="text-[1.6rem] font-bold tabular-nums leading-none mb-1"
                   style={{ color: isLowBalance ? "#EF4444" : "var(--foreground)" }}>
-                  {fmtMyr(walletBalance)}
+                  {fmtMyr(walletBalance, tCommon("currencyCode"))}
                 </p>
                 <div className="mb-3">
                   <div className="flex justify-between text-[10px] text-muted-foreground mb-1">
@@ -593,15 +593,15 @@ export default function FleetDashboardPage() {
                 <div className="flex-1 space-y-1.5 pt-1">
                   <div className="flex justify-between text-xs">
                     <span className="text-muted-foreground">{t("claimed")}</span>
-                    <span className="font-mono font-semibold" style={{ color: "#10B981" }}>{fmtMyr(subsidies.claimedMtd)}</span>
+                    <span className="font-mono font-semibold" style={{ color: "#10B981" }}>{fmtMyr(subsidies.claimedMtd, tCommon("currencyCode"))}</span>
                   </div>
                   <div className="flex justify-between text-xs">
                     <span className="text-muted-foreground">{t("eligible")}</span>
-                    <span className="font-mono text-muted-foreground">{fmtMyr(subsidies.eligibleMtd)}</span>
+                    <span className="font-mono text-muted-foreground">{fmtMyr(subsidies.eligibleMtd, tCommon("currencyCode"))}</span>
                   </div>
                   <div className="flex justify-between text-xs">
                     <span className="text-muted-foreground">{t("pending")}</span>
-                    <span className="font-mono font-semibold" style={{ color: "#F59E0B" }}>{fmtMyr(subsidies.pendingAmount)}</span>
+                    <span className="font-mono font-semibold" style={{ color: "#F59E0B" }}>{fmtMyr(subsidies.pendingAmount, tCommon("currencyCode"))}</span>
                   </div>
                   <div className="w-full bg-muted rounded-full h-1.5 overflow-hidden mt-1">
                     <div className="h-full rounded-full transition-all duration-700"
@@ -798,7 +798,7 @@ function PolicySummary({ fleetCompanyId }: { fleetCompanyId: string | null }) {
       key: "daily_limit_myr", header: t("dailySpendLimit"),
       render: (row) => (
         <span className="font-mono text-sm">
-          {row.daily_limit_myr ? `MYR ${parseFloat(row.daily_limit_myr).toFixed(0)}` : tCommon("unlimited")}
+          {row.daily_limit_myr ? `${tCommon("currencyCode")} ${parseFloat(row.daily_limit_myr).toFixed(0)}` : tCommon("unlimited")}
         </span>
       ),
     },

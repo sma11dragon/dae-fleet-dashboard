@@ -38,9 +38,12 @@ type L = any;
 
 // Maps company_id suffix to logo path in /logos/
 function stationLogoPath(companyId: string): string {
-  if (companyId.endsWith("000000000003")) return "/logos/petros_logo.png";
-  if (companyId.endsWith("000000000004")) return "/logos/xcel_logo.jpg";
-  return "/logos/caltex_logo.png";
+  if (companyId.endsWith("000000000003")) return "/logos/petros_logo.png";  // Petros (MY)
+  if (companyId.endsWith("000000000004")) return "/logos/xcel_logo.jpg";    // Xcel (MY)
+  if (companyId.endsWith("000000000005")) return "/logos/ptt_logo.png";     // PTT (TH)
+  if (companyId.endsWith("000000000006")) return "/logos/bangchak_logo.svg"; // Bangchak (TH)
+  if (companyId.endsWith("000000000007")) return "/logos/caltex_logo.png";  // Caltex (TH)
+  return "/logos/ptt_logo.png";
 }
 
 function statusColor(status: string): string {
@@ -306,7 +309,11 @@ export function VehicleMap({ vehicles, onSelectVehicle, fuelDrainIds = new Set()
     });
 
     return () => {
-      if (mapRef.current) { mapRef.current.remove(); mapRef.current = null; }
+      if (mapRef.current) {
+        mapRef.current.stop();
+        mapRef.current.remove();
+        mapRef.current = null;
+      }
       doRenderRef.current = null;
     };
   // eslint-disable-next-line react-hooks/exhaustive-deps

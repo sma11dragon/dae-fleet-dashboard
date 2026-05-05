@@ -90,9 +90,9 @@ function fmtDateTime(iso: string | null) {
   });
 }
 
-function fmtMyr(val: string | null) {
+function fmtMyr(val: string | null, currency = "MYR") {
   if (!val) return "—";
-  return `MYR ${parseFloat(val).toLocaleString("en-MY", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+  return `${currency} ${parseFloat(val).toLocaleString("en-MY", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 }
 
 function DetailRow({ icon, label, value }: { icon: React.ReactNode; label: string; value: React.ReactNode }) {
@@ -128,6 +128,7 @@ function AlertDetailDrawer({
 }) {
   const router = useRouter();
   const t = useTranslations("alerts");
+  const tCommon = useTranslations("common");
   const [detail, setDetail] = useState<AlertDetail | null>(null);
   const [loading, setLoading] = useState(true);
   const [acting, setActing] = useState(false);
@@ -245,7 +246,7 @@ function AlertDetailDrawer({
                   <div className="bg-muted/20 rounded-lg px-4 divide-y divide-border/40">
                     <DetailRow icon={<Fuel className="w-3.5 h-3.5" />}   label={t("fuelingTime")}   value={fmtDateTime(detail.txn_fueled_at)} />
                     <DetailRow icon={<Fuel className="w-3.5 h-3.5" />}   label={t("volumeFuel")}  value={detail.txn_liters ? `${parseFloat(detail.txn_liters).toFixed(1)} L · ${detail.txn_fuel_type ?? "—"}` : "—"} />
-                    <DetailRow icon={<CreditCard className="w-3.5 h-3.5" />} label={t("amount")}      value={fmtMyr(detail.txn_amount_myr)} />
+                    <DetailRow icon={<CreditCard className="w-3.5 h-3.5" />} label={t("amount")}      value={fmtMyr(detail.txn_amount_myr, tCommon("currencyCode"))} />
                     <DetailRow icon={<CreditCard className="w-3.5 h-3.5" />} label={t("payment")}     value={detail.txn_payment_method ?? "—"} />
                     {detail.txn_ref && (
                       <DetailRow icon={<Info className="w-3.5 h-3.5" />} label={t("reference")}      value={<code className="text-xs font-mono">{detail.txn_ref}</code>} />

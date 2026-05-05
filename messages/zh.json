@@ -34,7 +34,8 @@
     "toggleTheme": "切换主题",
     "signOut": "退出登录",
     "copyright": "DAE 车队平台 ©",
-    "noDataSimple": "暂无数据"
+    "noDataSimple": "暂无数据",
+    "currencyCode": "MYR"
   },
   "roles": {
     "SUPER_ADMIN": "超级管理员",

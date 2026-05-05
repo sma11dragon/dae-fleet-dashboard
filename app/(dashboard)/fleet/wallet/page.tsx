@@ -269,7 +269,7 @@ export default function WalletPage() {
       key: "balance_after_myr", header: t("colBalance"),
       render: (r) => (
         <span className="font-mono text-sm text-muted-foreground">
-          MYR {fmtMYR(r.balance_after_myr)}
+          {tCommon("currencyCode")} {fmtMYR(r.balance_after_myr)}
         </span>
       ),
     },
@@ -319,7 +319,7 @@ export default function WalletPage() {
             <InfoTooltip text={t("balanceTooltip")} />
           </div>
           <p className="text-2xl font-bold font-mono text-foreground">
-            {walletLoading ? "—" : `MYR ${fmtMYR(balance)}`}
+            {walletLoading ? "—" : `${tCommon("currencyCode")} ${fmtMYR(balance)}`}
           </p>
           {wallet?.last_topup_at && (
             <p className="text-xs text-muted-foreground mt-1.5">
@@ -335,7 +335,7 @@ export default function WalletPage() {
             <InfoTooltip text={t("creditLimitTooltip")} />
           </div>
           <p className="text-2xl font-bold font-mono text-foreground">
-            {walletLoading ? "—" : `MYR ${fmtMYR(creditLimit)}`}
+            {walletLoading ? "—" : `${tCommon("currencyCode")} ${fmtMYR(creditLimit)}`}
           </p>
           <p className="text-xs text-muted-foreground mt-1.5">{t("approvedCredit")}</p>
         </div>
@@ -347,7 +347,7 @@ export default function WalletPage() {
             <InfoTooltip text={t("totalAvailableTooltip")} />
           </div>
           <p className="text-2xl font-bold font-mono text-emerald-400">
-            {walletLoading ? "—" : `MYR ${fmtMYR(available)}`}
+            {walletLoading ? "—" : `${tCommon("currencyCode")} ${fmtMYR(available)}`}
           </p>
           <p className="text-xs text-muted-foreground mt-1.5">{t("balancePlusCreditLine")}</p>
         </div>
@@ -359,7 +359,7 @@ export default function WalletPage() {
             <InfoTooltip text={t("alertThresholdTooltip")} />
           </div>
           <p className={`text-2xl font-bold font-mono ${isLow ? "text-amber-400" : "text-foreground"}`}>
-            {walletLoading ? "—" : `MYR ${fmtMYR(alertThresh)}`}
+            {walletLoading ? "—" : `${tCommon("currencyCode")} ${fmtMYR(alertThresh)}`}
           </p>
           <p className={`text-xs mt-1.5 ${isLow ? "text-amber-400/80" : "text-muted-foreground"}`}>
             {isLow ? t("belowThreshold") : t("lowBalanceReminder")}
@@ -401,7 +401,7 @@ export default function WalletPage() {
               />
               <Tooltip
                 contentStyle={{ backgroundColor: "#1E2A3B", border: "1px solid rgba(255,255,255,0.1)", borderRadius: "8px", fontSize: "12px" }}
-                formatter={(v) => [`MYR ${fmtMYR(Number(v ?? 0))}`, t("spendLegend")]}
+                formatter={(v) => [`${tCommon("currencyCode")} ${fmtMYR(Number(v ?? 0))}`, t("spendLegend")]}
                 labelStyle={{ color: "#9CA3AF" }}
               />
               <Area
@@ -468,16 +468,16 @@ export default function WalletPage() {
             <div className="grid grid-cols-3 gap-4 mt-2 text-sm">
               <div>
                 <p className="text-xs text-muted-foreground mb-0.5">{t("required")}</p>
-                <p className="font-mono font-medium text-foreground">MYR {fmtMYR(authResult.required)}</p>
+                <p className="font-mono font-medium text-foreground">{tCommon("currencyCode")} {fmtMYR(authResult.required)}</p>
               </div>
               <div>
                 <p className="text-xs text-muted-foreground mb-0.5">{t("available")}</p>
-                <p className="font-mono font-medium text-foreground">MYR {fmtMYR(authResult.available)}</p>
+                <p className="font-mono font-medium text-foreground">{tCommon("currencyCode")} {fmtMYR(authResult.available)}</p>
               </div>
               {!authResult.authorized && authResult.shortfall != null && (
                 <div>
                   <p className="text-xs text-muted-foreground mb-0.5">{t("shortfall")}</p>
-                  <p className="font-mono font-medium text-red-400">MYR {fmtMYR(authResult.shortfall)}</p>
+                  <p className="font-mono font-medium text-red-400">{tCommon("currencyCode")} {fmtMYR(authResult.shortfall)}</p>
                 </div>
               )}
             </div>

@@ -8,6 +8,7 @@ import { Globe } from "lucide-react";
 const LOCALES = [
   { code: "en", label: "EN", full: "English" },
   { code: "zh", label: "中", full: "中文" },
+  { code: "th", label: "ไทย", full: "ภาษาไทย" },
 ] as const;
 
 type LocaleCode = (typeof LOCALES)[number]["code"];

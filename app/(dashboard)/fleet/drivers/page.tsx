@@ -201,7 +201,7 @@ export default function DriversPage() {
       key: "daily_limit_myr", header: t("colDailyLimit"),
       render: (row) => (
         <div className="text-xs">
-          <p className="font-mono text-foreground">MYR {parseFloat(row.daily_limit_myr).toFixed(0)}</p>
+          <p className="font-mono text-foreground">{tCommon("currencyCode")} {parseFloat(row.daily_limit_myr).toFixed(0)}</p>
           <p className="text-muted-foreground">{parseFloat(row.daily_limit_liters).toFixed(0)} L</p>
         </div>
       ),
@@ -223,7 +223,7 @@ export default function DriversPage() {
       key: "total_spend_myr", header: t("colTotalSpend"), sortable: true,
       render: (row) => (
         <div className="text-right">
-          <p className="font-mono text-sm text-foreground">MYR {parseFloat(row.total_spend_myr).toLocaleString("en-MY", { minimumFractionDigits: 0, maximumFractionDigits: 0 })}</p>
+          <p className="font-mono text-sm text-foreground">{tCommon("currencyCode")} {parseFloat(row.total_spend_myr).toLocaleString("en-MY", { minimumFractionDigits: 0, maximumFractionDigits: 0 })}</p>
           <p className="text-xs text-muted-foreground">{t("fills", { count: parseInt(row.tx_count) })}</p>
         </div>
       ),

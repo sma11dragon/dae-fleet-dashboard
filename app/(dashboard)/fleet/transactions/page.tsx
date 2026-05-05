@@ -104,7 +104,7 @@ export default function TransactionsPage() {
       if (!res.ok) return;
       const { transactions: rows } = await res.json() as { transactions: Transaction[] };
 
-      const headers = ["Date", "Vehicle", "Driver", "Station", "Fuel Type", "Liters", "Unit Price (MYR)", "Total (MYR)", "Odometer (km)", "Payment", "Status", "Subsidy", "Receipt No", "Anomaly"];
+      const headers = ["Date", "Vehicle", "Driver", "Station", "Fuel Type", "Liters", `Unit Price (${tCommon("currencyCode")})`, `Total (${tCommon("currencyCode")})`, "Odometer (km)", "Payment", "Status", "Subsidy", "Receipt No", "Anomaly"];
       const csvRows = rows.map((t) => [
         fmtDate(t.fueled_at),
         t.plate ?? "",
@@ -163,7 +163,7 @@ export default function TransactionsPage() {
       render: (r) => (
         <div className="text-xs">
           <p className="font-medium text-foreground">{r.fuel_type}</p>
-          <p className="text-muted-foreground">{parseFloat(r.liters).toFixed(1)} L @ MYR {parseFloat(r.unit_price_myr).toFixed(4)}</p>
+          <p className="text-muted-foreground">{parseFloat(r.liters).toFixed(1)} L @ {tCommon("currencyCode")} {parseFloat(r.unit_price_myr).toFixed(4)}</p>
         </div>
       ),
     },

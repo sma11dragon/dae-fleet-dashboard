@@ -1,7 +1,7 @@
 import { getRequestConfig } from 'next-intl/server';
 import { cookies } from 'next/headers';
 
-const LOCALES = ['en', 'zh'] as const;
+const LOCALES = ['en', 'zh', 'th'] as const;
 type Locale = (typeof LOCALES)[number];
 
 export default getRequestConfig(async () => {

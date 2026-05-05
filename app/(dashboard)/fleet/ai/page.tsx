@@ -84,8 +84,9 @@ interface AIConfig {
 
 function ChartRenderer({ data, config }: { data: Record<string, unknown>[]; config: ChartConfig }) {
   const { chartType, xKey, yKey, title } = config;
+  const tCommon = useTranslations("common");
   const fmtVal = (v: unknown) =>
-    typeof v === "number" ? (v > 999 ? `RM ${v.toLocaleString()}` : String(v)) : autoFmtCell(v);
+    typeof v === "number" ? (v > 999 ? `${tCommon("currencyCode")} ${v.toLocaleString()}` : String(v)) : autoFmtCell(v);
 
   return (
     <div className="mt-3">

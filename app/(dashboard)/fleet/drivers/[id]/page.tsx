@@ -98,6 +98,7 @@ export default function DriverDetailPage({ params }: { params: Promise<{ id: str
   const { data: session } = useSession();
   const isAdmin = session?.user?.role === "FLEET_ADMIN";
   const t = useTranslations("DriverDetail");
+  const tCommon = useTranslations("common");
 
   const [driver,   setDriver]   = useState<Driver | null>(null);
   const [txns,     setTxns]     = useState<Transaction[]>([]);
@@ -176,7 +177,7 @@ export default function DriverDetailPage({ params }: { params: Promise<{ id: str
       key: "total_myr", header: t("colTxAmount"), sortable: true,
       render: (r) => (
         <div className="text-right">
-          <p className="font-mono font-medium text-foreground">MYR {parseFloat(r.total_myr).toFixed(2)}</p>
+          <p className="font-mono font-medium text-foreground">{tCommon("currencyCode")} {parseFloat(r.total_myr).toFixed(2)}</p>
           {r.subsidy_eligible && <span className="text-[10px] text-emerald-400">SUBSIDY</span>}
         </div>
       ),
@@ -282,7 +283,7 @@ export default function DriverDetailPage({ params }: { params: Promise<{ id: str
                 <p className="text-xs text-muted-foreground">{t("spendLimitLabel")}</p>
                 <InfoTooltip text={t("spendLimitTooltip")} />
               </div>
-              <p className="font-mono font-semibold text-foreground">MYR {parseFloat(driver.daily_limit_myr).toFixed(0)}/day</p>
+              <p className="font-mono font-semibold text-foreground">{tCommon("currencyCode")} {parseFloat(driver.daily_limit_myr).toFixed(0)}/day</p>
             </div>
           </div>
           <div className="flex flex-wrap gap-1.5 justify-center">
@@ -301,10 +302,10 @@ export default function DriverDetailPage({ params }: { params: Promise<{ id: str
             <InfoTooltip text={t("spendingStatsTooltip")} />
           </div>
           <div className="space-y-4">
-            <StatItem label={t("statTotalSpend")} value={`MYR ${parseFloat(stats?.total_myr ?? "0").toLocaleString("en-MY", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`} />
-            <StatItem label={t("statThisMonth")} value={`MYR ${parseFloat(stats?.this_month_myr ?? "0").toLocaleString("en-MY", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`} />
+            <StatItem label={t("statTotalSpend")} value={`${tCommon("currencyCode")} ${parseFloat(stats?.total_myr ?? "0").toLocaleString("en-MY", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`} />
+            <StatItem label={t("statThisMonth")} value={`${tCommon("currencyCode")} ${parseFloat(stats?.this_month_myr ?? "0").toLocaleString("en-MY", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`} />
             <StatItem label={t("statTotalTransactions")} value={stats?.tx_count ?? "0"} />
-            <StatItem label={t("statAvgPerFill")} value={`MYR ${parseFloat(stats?.avg_myr ?? "0").toFixed(2)}`} />
+            <StatItem label={t("statAvgPerFill")} value={`${tCommon("currencyCode")} ${parseFloat(stats?.avg_myr ?? "0").toFixed(2)}`} />
           </div>
           <div className="mt-4 pt-4 border-t border-border flex items-center gap-2 text-sm">
             <Fuel className="w-4 h-4 text-muted-foreground" />

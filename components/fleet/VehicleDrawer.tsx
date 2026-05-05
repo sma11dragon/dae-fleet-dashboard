@@ -74,14 +74,15 @@ function fmtDateShort(iso: string) {
   return new Date(iso).toLocaleDateString("en-MY", { month: "short", day: "numeric" });
 }
 
-function fmtMyr(v: string | number | null) {
+function fmtMyr(v: string | number | null, currency = "MYR") {
   if (v == null) return "—";
-  return `MYR ${parseFloat(String(v)).toLocaleString("en-MY", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+  return `${currency} ${parseFloat(String(v)).toLocaleString("en-MY", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 }
 
 export function VehicleDrawer({ vehicleId, vehicles, onClose }: Props) {
   const router = useRouter();
   const t = useTranslations("VehicleDrawer");
+  const tCommon = useTranslations("common");
   const [visible,          setVisible]          = useState(false);
   const [efficiencySeries, setEfficiencySeries] = useState<SeriesPoint[]>([]);
   const [lastTx,           setLastTx]           = useState<LastTx | null>(null);
@@ -348,7 +349,7 @@ export function VehicleDrawer({ vehicleId, vehicles, onClose }: Props) {
                       {lastTx.fuel_type} · {parseFloat(lastTx.liters).toFixed(1)} L
                     </span>
                     <span className="text-xs font-mono font-semibold text-foreground">
-                      {fmtMyr(lastTx.total_myr)}
+                      {fmtMyr(lastTx.total_myr, tCommon("currencyCode"))}
                     </span>
                   </div>
                   {lastTx.is_anomaly && (

@@ -6,6 +6,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import Image from "next/image";
 import { Loader2, AlertCircle } from "lucide-react";
 import { useTranslations } from "next-intl";
+import { LanguageSwitcher } from "@/components/layout/LanguageSwitcher";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -189,7 +190,11 @@ export default function LoginPage() {
             </button>
           </form>
 
-          <p className="mt-6 text-center text-[11px] text-muted-foreground/50">
+          <div className="mt-4 flex justify-center">
+            <LanguageSwitcher />
+          </div>
+
+          <p className="mt-4 text-center text-[11px] text-muted-foreground/50">
             {t("needAccess")}{" "}
             <a
               href="/register"

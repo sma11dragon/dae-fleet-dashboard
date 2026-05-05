@@ -63,8 +63,8 @@ interface DataSource {
 
 // ─── Helpers ─────────────────────────────────────────────────────────────────
 
-function fmtMyr(n: number) {
-  return `MYR ${n.toLocaleString("en-MY", { minimumFractionDigits: 0, maximumFractionDigits: 0 })}`;
+function fmtMyr(n: number, currency = "MYR") {
+  return `${currency} ${n.toLocaleString("en-MY", { minimumFractionDigits: 0, maximumFractionDigits: 0 })}`;
 }
 
 function fmtDate(iso: string | null) {
@@ -307,7 +307,7 @@ export default function SuperDashboardPage() {
           loading={loading}
           label={t("kpiTxToday")}
           value={metrics?.txToday ?? 0}
-          changeLabel={fmtMyr(metrics?.txTodayMyr ?? 0)}
+          changeLabel={fmtMyr(metrics?.txTodayMyr ?? 0, tCommon("currencyCode"))}
           trend="up"
           icon={<ReceiptText className="w-4 h-4" />}
           tooltip={t("kpiTxTodayTooltip")}
@@ -315,7 +315,7 @@ export default function SuperDashboardPage() {
         <KPICard
           loading={loading}
           label={t("kpiRevenueLabel")}
-          value={fmtMyr(metrics?.revenueThisMonth ?? 0)}
+          value={fmtMyr(metrics?.revenueThisMonth ?? 0, tCommon("currencyCode"))}
           change={metrics?.revenueChange}
           trend={
             (metrics?.revenueChange ?? 0) > 0 ? "up" :

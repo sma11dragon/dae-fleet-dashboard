@@ -29,6 +29,23 @@ To learn more about Next.js, take a look at the following resources:
 
 You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
 
+## Reclaiming Disk Space
+
+`node_modules/` and `.next/` can grow large (500 MB+). Safe to delete and restore anytime:
+
+```bash
+# From fleet-dashboard/
+rm -rf node_modules .next
+
+# Restore (reinstalls all deps + native binaries like next-swc)
+npm install
+
+# Then rebuild or start dev as normal
+npm run dev
+```
+
+The largest single file is `node_modules/@next/swc-darwin-arm64/next-swc.darwin-arm64.node` (~116 MB) — the native SWC compiler for Apple Silicon. It is restored automatically by `npm install`.
+
 ## Deploy on Vercel
 
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
