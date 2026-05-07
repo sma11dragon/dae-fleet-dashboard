@@ -1,53 +1,81 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# DAE Fleet Dashboard
+
+Fleet management web dashboard for DAE IT — live at [fleet.daeit.com.sg](https://fleet.daeit.com.sg).
+
+Built with Next.js (App Router), PostgreSQL, and Redis. Supports multi-company, multi-country deployments across Malaysia (MY) and Thailand (TH).
+
+## Roles
+
+| Role | Path | Description |
+|------|------|-------------|
+| Super Admin | `/super` | Cross-company overview and configuration |
+| Company Admin | `/company` | Company-level fleet and spending analytics |
+| Fleet Manager | `/fleet` | Vehicle tracking, fuel, and driver management |
+| Driver | `/driver` | Personal trip history and fuel card usage |
+| TRD | `/trd` | Thai regulatory and reporting dashboard |
+
+## Tech Stack
+
+- **Framework**: Next.js (App Router) + TypeScript
+- **Auth**: next-auth
+- **Database**: PostgreSQL (`pg`)
+- **Cache**: Redis (`ioredis`)
+- **i18n**: next-intl (English, Chinese, Thai)
+- **Maps**: Leaflet
+- **Charts**: Recharts
+- **UI**: shadcn/ui + Tailwind CSS
+- **AI**: OpenAI (fleet AI queries)
 
 ## Getting Started
 
-First, run the development server:
-
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+App runs at [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Environment Variables
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Create `.env.local`:
 
-## Learn More
+```bash
+DATABASE_URL=postgresql://user:password@host:port/database
+REDIS_URL=redis://localhost:6379
+NEXTAUTH_SECRET=your-secret
+NEXTAUTH_URL=http://localhost:3000
+OPENAI_API_KEY=sk-...
+```
 
-To learn more about Next.js, take a look at the following resources:
+### Database
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Migrations and seed files are in `db/`. Run them in order against your PostgreSQL instance.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+psql $DATABASE_URL -f db/schema.sql
+# then apply migrations as needed
+psql $DATABASE_URL -f db/migration_*.sql
+```
+
+## Development Commands
+
+```bash
+npm run dev      # Start dev server (http://localhost:3000)
+npm run build    # Production build
+npm run start    # Start production server
+npm run lint     # ESLint
+```
 
 ## Reclaiming Disk Space
 
-`node_modules/` and `.next/` can grow large (500 MB+). Safe to delete and restore anytime:
+`node_modules/` and `.next/` can grow to 500 MB+. Safe to delete and restore:
 
 ```bash
-# From fleet-dashboard/
 rm -rf node_modules .next
-
-# Restore (reinstalls all deps + native binaries like next-swc)
 npm install
-
-# Then rebuild or start dev as normal
 npm run dev
 ```
 
-The largest single file is `node_modules/@next/swc-darwin-arm64/next-swc.darwin-arm64.node` (~116 MB) — the native SWC compiler for Apple Silicon. It is restored automatically by `npm install`.
+## Repository
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+GitHub: [sma11dragon/dae-fleet-dashboard](https://github.com/sma11dragon/dae-fleet-dashboard)
