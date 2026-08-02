@@ -1,0 +1,29 @@
+{
+  // Declaration-only build for design-sync.
+  //
+  // fleet-dashboard ships no .d.ts tree (it's an app, not a package), so the
+  // converter's prop extractor has nothing to read and every <Name>Props comes
+  // out as `[key: string]: unknown`. This emits real declarations from the real
+  // source into dist/types/, which `findTypesRoot` picks up automatically.
+  //
+  //   npx tsc -p .design-sync/tsconfig.dts.json
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "declaration": true,
+    "emitDeclarationOnly": true,
+    "declarationMap": false,
+    "incremental": false,
+    "outDir": "../dist/types",
+    "plugins": []
+  },
+  "include": [
+    "../components/ui/**/*.tsx",
+    "../components/shared/**/*.tsx",
+    "../components/layout/**/*.tsx",
+    "../lib/utils.ts",
+    "../lib/branding.ts",
+    "../types/**/*.ts"
+  ],
+  "exclude": ["../node_modules"]
+}

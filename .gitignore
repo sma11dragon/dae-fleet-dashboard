@@ -39,3 +39,17 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# design-sync (claude.ai/design) — generated output and machine state.
+# Everything else under .design-sync/ is a committed sync input.
+/.ds-sync/
+/ds-bundle/
+/dist/
+.design-sync/.cache/
+.design-sync/learnings/
+.design-sync/node_modules
+.design-sync/upload/
+.design-sync/styles.compiled.css
+
+# playwright-mcp scratch output
+/.playwright-mcp/
