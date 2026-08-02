@@ -18,9 +18,27 @@ function createPool(): Pool {
   });
 }
 
-// Reuse pool across hot-reloads in dev
-const pool = globalThis._pgPool ?? createPool();
-if (process.env.NODE_ENV !== "production") globalThis._pgPool = pool;
+// Lazily create the pool on first use so importing this module never
+// requires DATABASE_URL (e.g. during `next build` page-data collection).
+let cachedPool: Pool | undefined;
+
+function getPool(): Pool {
+  if (cachedPool) return cachedPool;
+  // Reuse pool across hot-reloads in dev
+  cachedPool = globalThis._pgPool ?? createPool();
+  if (process.env.NODE_ENV !== "production") globalThis._pgPool = cachedPool;
+  return cachedPool;
+}
+
+// Proxy keeps `import pool from "@/lib/db"` working unchanged; the real
+// Pool is only created when a property (e.g. .query) is first accessed.
+const pool = new Proxy({} as Pool, {
+  get(_target, prop) {
+    const real = getPool() as unknown as Record<PropertyKey, unknown>;
+    const value = real[prop];
+    return typeof value === "function" ? value.bind(real) : value;
+  },
+});
 
 export default pool;
 
@@ -28,7 +46,7 @@ export async function query<T = Record<string, unknown>>(
   sql: string,
   params?: unknown[]
 ): Promise<T[]> {
-  const result = await pool.query(sql, params);
+  const result = await getPool().query(sql, params);
   return result.rows as T[];
 }
 
