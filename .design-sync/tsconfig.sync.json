@@ -1,0 +1,12 @@
+{
+  "compilerOptions": {
+    "baseUrl": "..",
+    "paths": {
+      "@/*": ["./*"],
+      "next/navigation": ["./.design-sync/shims/next-navigation.tsx"],
+      "next/link": ["./.design-sync/shims/next-link.tsx"],
+      "next/image": ["./.design-sync/shims/next-image.tsx"],
+      "next-auth/react": ["./.design-sync/shims/next-auth-react.tsx"]
+    }
+  }
+}
